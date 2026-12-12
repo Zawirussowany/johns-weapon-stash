@@ -128,6 +128,11 @@ The text players read lives in `release/README.txt` (shipped in both zips) and `
 `scripts/third-party-notices.py`; the MIT licences of librdr3 and rage-parser-dumps
 (`crates/jws-core/src/rdr2/LICENSE.*`) go into `LICENSES/` too.
 
+## Credits
+
+Made by kserezz ([@Zawirussowany](https://github.com/Zawirussowany)). The code was written with Claude Code, by
+Anthropic's Claude Opus 5.5 ([@claude](https://github.com/claude)).
+
 ## License
 
 The code is under the MIT license (`LICENSE`), by kserezz. These parts have their own terms:
