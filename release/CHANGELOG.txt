@@ -1,0 +1,21 @@
+0.3.0
+- Works with mods that replace the weapon and catalogue files, like Catalogue Improvements and Red Dead Online Improvements: fixes "WEAPON_REVOLVER_NAVY is not in this weapons file" and "not found: the default parts sets in catalog_sp.ymt".
+- New guns based on the guns from the updates (Navy Revolver, M1899 Pistol, Evans Repeater, LeMat Revolver, Elephant Rifle) go into those guns' own weapon files.
+- Recognises more mods: replacers of the M1899 Pistol, Navy Revolver, Evans Repeater and LeMat Revolver, the Marlin 1894 for the Varmint Rifle (whose models carry the pump-action's name), and mods that only replace a gun's textures and parts, like the Colt Python for the Double-Action Revolver.
+- New guns are no longer locked in the catalogue: they unlock with the gun they're based on.
+- Everything the stash adds to a shared file sits between comments that start with WEAPON STASH MOD, and lml\JohnsWeaponStash\merge-help lists each addition and where it goes, for merging by hand.
+- AI fix: when the stash can't read a mod, the optional AI helper can try to fix it, with the mod author's permission. Tick that you have it and show it (a screenshot of the mod page's permissions with AI modification allowed, or the author's message), and the helper checks it first. It only renames and leaves out the mod's model and texture files, in a copy, and you see every change before you add the gun. Guns made this way are marked AI EDITION.
+- Windows: the game plugin is now a file next to the app instead of being packed inside it, and the RAR reader no longer carries code (never used by the app) that asks Windows for privileges or to shut down. Antivirus scanners count both against a program; some flagged 0.2 as a false positive.
+
+0.2.0
+- Reads the weapon files from the game's own archives, so Red Dead Offline and WhyEm's DLC are no longer needed. The first time, start the game once so the app can read the archive keys.
+- New guns are sold at the gunsmiths, each on its own catalogue page with its own customising.
+- A new gun shows the mod's own weapon wheel icon and catalogue picture when the mod has them.
+- TUNE IT: faster fire, faster reloads, or another gun's animations.
+- Optional AI helper: suggests names for the gun and picks the right version in archives that hold several, with Ollama on your PC or Claude with your own Anthropic API key.
+- .7z and .rar archives open directly.
+- The app shows the game's own gun icons.
+- Fixed the errors reported with Realistic Ballistics (ReBAPS) and the Luger P08 mod.
+
+0.1.0
+- First release.

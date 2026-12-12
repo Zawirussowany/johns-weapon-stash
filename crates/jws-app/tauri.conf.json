@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "John's Weapon Stash",
+  "mainBinaryName": "johns-weapon-stash",
+  "version": "0.3.0",
+  "identifier": "io.github.johnsweaponstash",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "enableGTKAppId": true,
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "John's Weapon Stash",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 920,
+        "minHeight": 640,
+        "dragDropEnabled": true,
+        "backgroundColor": "#121110"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "Add new guns to Red Dead Redemption 2 without replacing any",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "publisher": "kserezz",
+    "copyright": "© 2026 kserezz"
+  }
+}

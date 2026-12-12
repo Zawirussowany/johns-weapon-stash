@@ -1,0 +1,6 @@
+/target
+/dist/
+/private/*
+!/private/README.md
+/plugin/build/
+/crates/jws-app/gen/

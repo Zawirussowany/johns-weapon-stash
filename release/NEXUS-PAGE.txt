@@ -1,0 +1,95 @@
+[center][size=6][b]John's Weapon Stash[/b][/size]
+[size=4][i]Add new guns to Red Dead Redemption 2 without replacing any.[/i][/size][/center]
+
+[line]
+[color=#cc0000][size=6]     THIS IS AN EARLY VERSION EXPECT GLITCHES[/size][/color]
+Most weapon mods replace a gun: install a Tommy gun and your Springfield is gone. [b]John's Weapon Stash[/b] turns a weapon mod like that into a gun of its own. Drop the mod into the app, check its name, press install, and the new gun sits next to the original, for sale at the gunsmiths. Nothing is replaced.
+
+[size=4][b]New in 0.3[/b][/size]
+[list]
+[*][b]Works with Catalogue Improvements and Red Dead Online Improvements:[/b] new guns are merged into their weapon and catalogue files. Fixes "WEAPON_REVOLVER_NAVY is not in this weapons file" and "not found: the default parts sets in catalog_sp.ymt".
+[*][b]More mods recognised:[/b] replacers of the M1899 Pistol, Navy Revolver, Evans Repeater and LeMat Revolver, the Marlin 1894 for the Varmint Rifle, and mods that only replace textures and parts, like the Colt Python for the Double-Action Revolver.
+[*][b]No more locked guns:[/b] new guns unlock in the catalogue together with the gun they're based on.
+[*][b]AI fix (optional):[/b] when the stash can't read a mod, the AI helper can try to fix it, with the mod author's permission. Tick that you have it and show it (the mod page's permissions with AI modification allowed, or the author's message), and the helper checks it first. It only renames and leaves out the mod's model and texture files, in a copy, and you see every change before you add the gun. Guns made this way are marked AI EDITION.
+[*][b]Easy to merge by hand:[/b] everything the stash adds sits between comments that start with WEAPON STASH MOD, and lml\JohnsWeaponStash\merge-help lists each addition and where it goes.
+[*][b]Windows build reworked against antivirus false alarms:[/b] the game plugin is now a file next to the app instead of packed inside it, and the RAR reader no longer carries unused code that asks Windows for privileges or to shut down.
+[/list]
+
+[size=4][b]New in 0.2[/b][/size]
+[list]
+[*][b]No other mods needed for the weapon files:[/b] the app reads them from the game's own archives, after a one-time step where you start the game once. Red Dead Offline and WhyEm's DLC are no longer required.
+[*][b]Buy your guns at the gunsmiths:[/b] each new gun has its own catalogue page right after the gun it's based on, with its own customising.
+[*][b]Its own icon:[/b] the new gun shows the mod's weapon wheel icon and catalogue picture when the mod has them.
+[*][b]TUNE IT:[/b] faster fire, faster reloads, or another gun's animations, if you want them.
+[*][b]AI helper (optional):[/b] suggests names and picks the right version from messy archives, on your PC with Ollama or online with your own Anthropic API key.
+[*].7z and .rar archives open directly.
+[/list]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*]Drop a weapon mod's .zip, .7z or .rar from Nexus, or a folder you unpacked
+[*]Works out which gun the mod replaces, and shows the mod's stats next to the original's
+[*]Keeps the mod's own model, parts (sights, grips) and stats
+[*]Adds to the files your other mods change and never removes anything from them
+[*]Installs through Lenny's Mod Loader as one switch-on folder, and rebuilds when your other mods change
+[*]Backs up your saves before every install
+[*]Several new guns at once, even from the same original gun
+[*]Windows and Linux, including Steam Deck in Desktop Mode
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]Red Dead Redemption 2 for PC, Story Mode (tested with 1.0.1491.50)
+[*]Lenny's Mod Loader (tested with beta 11)
+[*]Windows 10/11 with the Microsoft Edge WebView2 Runtime (built into Windows 11), or 64-bit Linux
+[*]Only for the optional AI helper: Ollama, or an Anthropic API key
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[b]Windows:[/b] unzip the JohnsWeaponStash folder anywhere and run JohnsWeaponStash.exe (keep WebView2Loader.dll and JohnsWeaponStash.asi next to it).
+[b]Linux / Steam Deck:[/b] make the .AppImage executable and run it.
+
+[size=4][b]How to use[/b][/size]
+[list=1]
+[*]Close the game.
+[*]Open John's Weapon Stash. It finds the game in the usual Steam, Rockstar and Epic folders, or set it in Settings.
+[*]The first time, press READ THE GAME'S FILES and start the game once. The app puts a small reader in your game folder, keeps the game's archive keys, and takes the reader out again. Nothing is sent anywhere.
+[*]Drop a weapon mod onto the app, give the gun a name, and press ADD & INSTALL.
+[*]Start the game and buy the gun from a gunsmith.
+[/list]
+
+[size=4][b]TUNE IT[/b][/size]
+By default a new gun stays exactly as its author made it, with the original gun's animations, which is what the model was built for. TUNE IT can make it fire up to three times as fast, reload up to twice as fast, or use another gun's animations. Another gun's animations can hide parts of some models; if the gun looks wrong, switch back with EDIT and install again.
+
+[size=4][b]The AI helper[/b][/size]
+Off until you turn it on. It reads a mod's readme and file names and suggests names for the gun and, when an archive holds several versions, which one to use; you pick whether to use what it suggests. [b]On this PC[/b] it runs with Ollama and nothing leaves your PC. [b]Online[/b] it uses Claude by Anthropic with your own API key: your Anthropic account pays, usually a cent or two per mod, and only the readme, install.xml and file names are sent, never game files. When the stash can't read a mod, the helper can also try to fix it, with the mod author's permission (see New in 0.3); the permission you show goes to Anthropic too when the helper is online.
+
+[size=4][b]Known limits in 0.3[/b][/size]
+[list]
+[*]Mods that add their gun with a script (an .asi or .dll) instead of replacing a model can't be converted; the app tells you.
+[*]TUNE IT's borrowed animations don't suit every model.
+[*]A mod that replaces only a gun's textures and parts (like the Colt Python) gives the new gun the game's body with its original look; the parts are the mod's.
+[*]Guns from Red Dead Online (Navy Revolver, Elephant Rifle) need a mod that brings them to Story Mode: Catalogue Improvements or Red Dead Online Improvements.
+[*]The app isn't code-signed, so some antivirus scanners may still warn about it. You can check every file on virustotal.com, or read the [url=https://github.com/Zawirussowany/johns-weapon-stash]source code[/url].
+[*]Story Mode only. Never take a modded game into Red Dead Online.
+[/list]
+
+[size=4][b]Uninstall[/b][/size]
+Untick or remove your guns in the app and install: with no guns left, the add-on is taken out of the game. Keep a gun installed while one of your saves has it.
+
+[size=4][b]Credits[/b][/size]
+[list]
+[*]Made by kserezz. The code was written with Claude Code (Anthropic's Claude Opus 5.5).
+[*]Source code, under the MIT license: [url=https://github.com/Zawirussowany/johns-weapon-stash]github.com/Zawirussowany/johns-weapon-stash[/url]
+[*]Lenny's Mod Loader by Lenny
+[*]Munitions by Wocky, whose merged weapon files showed that add-on guns are possible
+[*]The mods the tests were run with: NotBakou's Tommygun, brackenclocks' Marlin Model 1881 and Colt 1851 Navy Revolver, killu4evr's Smaller M1899, KristianD3's Colt Python and the Marlin Model 1894; and, for compatibility, Catalogue Improvements by iAbokai and Suika and Red Dead Online Improvements by GraphSpider
+[*]Thanks to everyone who reported problems and ideas in the comments
+[*]Reading the game's archives follows librdr3 by Dylan Ascencio (MIT), rage-cli by VIRUXE (Unlicense) and rage-parser-dumps by alexguirre (MIT). No game data or keys are included.
+[*]RAR archives are opened with UnRAR by Alexander Roshal
+[*]App icon: Red Dead Redemption promotional art by Roxie Vizcarra
+[*]Titles drawn with Chinese Rocks by Typodermic Fonts (artwork only; the font isn't included)
+[*]Fonts: EB Garamond, Oswald and Playfair Display SC (SIL Open Font License)
+[*]Gun and map icons are read from your own copy of the game
+[*]Built with Rust and Tauri; library licences are included in the download
+[/list]

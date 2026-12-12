@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["crates/jws-core", "crates/jws-cli", "crates/jws-app"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/Zawirussowany/johns-weapon-stash"
+
+# the engine scans 50+ MB game data files; keep debug builds and tests fast
+# unrar_sys with a build script that also builds for Windows from Linux (see the top of its build.rs)
+[patch.crates-io]
+unrar_sys = { path = "vendor/unrar_sys" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,30 @@
+[package]
+name = "jws-app"
+description = "John's Weapon Stash: add new guns to Red Dead Redemption 2 without replacing any"
+authors = ["kserezz"]
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "johns-weapon-stash"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1.0.105"
+jws-core = { version = "0.3.0", path = "../jws-core" }
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# the same WebKitGTK binding Tauri uses, to make the web view lighter
+webkit2gtk = "=2.0.2"
+libc = "0.2"

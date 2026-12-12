@@ -1,0 +1,28 @@
+[package]
+name = "jws-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+flate2 = "1"
+oozextract = "0.5.7"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+png = "0.18"
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+# preserve_order: the AI helper's answer schema keeps its order, which is the order a model writes the fields in
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+sevenz-rust2 = "0.27"
+sha2 = "0.10"
+texture2ddecoder = "0.1.2"
+unrar = "0.5.8"
+ureq = { version = "3.1.4", features = ["json"] }
+walkdir = "2.5.1"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+walkdir = "2.5.1"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
